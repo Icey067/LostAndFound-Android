@@ -101,7 +101,7 @@ fun LostAndFoundScreen() {
     }
 }
 
-// --- Components ---
+
 
 @Composable
 fun HeaderSection() {
