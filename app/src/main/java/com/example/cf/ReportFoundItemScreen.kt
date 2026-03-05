@@ -1,5 +1,6 @@
 package com.example.cf
 
+import android.R.attr.onClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -19,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun ReportFoundItemScreen(onBackClick: () -> Unit) {
+fun ReportFoundItemScreen(onBackClick: () -> Unit, onCameraClick: () -> Unit) {
     Scaffold(
         containerColor = Color(0xFFF8F9FA)
     ) { innerPadding ->
@@ -42,7 +44,7 @@ fun ReportFoundItemScreen(onBackClick: () -> Unit) {
                         modifier = Modifier.padding(top = 24.dp, start = 16.dp, end = 16.dp, bottom = 24.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
                             tint = Color.White,
                             modifier = Modifier
@@ -89,12 +91,15 @@ fun ReportFoundItemScreen(onBackClick: () -> Unit) {
                                 PhotoUploadBoxFound(
                                     label = "Take Photo",
                                     icon = Icons.Default.Add,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    onClick = onCameraClick
+
                                 )
                                 PhotoUploadBoxFound(
                                     label = "Choose from Gallery",
                                     icon = Icons.Default.Menu,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    onClick = onCameraClick
                                 )
                             }
 
@@ -158,7 +163,7 @@ fun ReportFoundItemScreen(onBackClick: () -> Unit) {
 }
 
 @Composable
-fun PhotoUploadBoxFound(label: String, icon: ImageVector, modifier: Modifier = Modifier) {
+fun PhotoUploadBoxFound(label: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Box(
         modifier = modifier
             .height(100.dp)
@@ -167,6 +172,7 @@ fun PhotoUploadBoxFound(label: String, icon: ImageVector, modifier: Modifier = M
                 color = Color.LightGray,
                 shape = RoundedCornerShape(12.dp)
             )
+            .clickable(onClick = onClick)
             .background(Color(0xFFFAFAFA), RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center
     ) {

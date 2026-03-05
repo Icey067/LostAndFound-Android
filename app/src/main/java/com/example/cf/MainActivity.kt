@@ -47,8 +47,12 @@ class MainActivity : ComponentActivity() {
                         }
                         "ReportFound" -> {
                             ReportFoundItemScreen(
-                                onBackClick = { currentScreen = "Home" }
+                                onBackClick = { currentScreen = "Home" },
+                                onCameraClick = { currentScreen = "Camera" }
                             )
+                        }
+                        "Camera" -> {
+                            CameraScreen(onBackClick = { currentScreen = "Home" })
                         }
                     }
                 }
